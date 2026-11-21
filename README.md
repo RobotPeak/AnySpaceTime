@@ -167,13 +167,6 @@ Use a common frame-index unit, not raw seconds or independently normalized clips
 
 </details>
 
-<details>
-<summary>Verified environment and execution checks</summary>
-
-Verified in a fresh Python 3.11 environment with the pinned requirements, CUDA 12.8 wheels and RTX 4090 D GPUs: Motion Basis inference at 512 resolution with eight context images, all five input modes in short SynCam training, and short ARKit, Ego-Exo4D and ACE Room/Table training. Saving checkpoints, restoring optimizer/scheduler state, and two-GPU ACE training were exercised. These are execution checks, not full training runs or paper-quality reproduction; bitwise-identical sampling after resume is not guaranteed.
-
-</details>
-
 ## 📄 License
 
 The [FAIR Noncommercial Research License](LICENSE) is retained for LagerNVS-derived material. Third-party components, external datasets and downloaded weights retain their respective terms and source notices.
