@@ -1,7 +1,6 @@
 <div align="center">
 
-<h1>AnySpaceTime</h1>
-<h3>Feed-forward Dynamic Novel View Synthesis from Sparse Space-Time Observations</h3>
+<h1>AnySpaceTime: Feed-Forward Spacetime Novel View Synthesis from Arbitrary Observations</h1>
 
 <p>
   <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
