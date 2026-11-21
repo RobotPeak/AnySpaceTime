@@ -208,14 +208,26 @@
         <h2 class="section-title">Explore the results.</h2>
         <p class="body-paragraph">Compare synthesized outputs and inspect the reference observations.</p>
 
-        <div class="method-note" id="more-visualizations">
-          <h3>More Visualizations</h3>
-          <ul>
-            <li><a href="https://anonymous.4open.science/r/long-video-review-8d4f/index.html" target="_blank" rel="noopener noreferrer">Extended qualitative comparisons</a></li>
-            <li><a href="https://anonymous.4open.science/r/unseen-time-review-6b3a/index.html" target="_blank" rel="noopener noreferrer">Unseen-time interpolation</a></li>
-            <li><a href="https://anonymous.4open.science/r/disappear-reenter-review-5c4f/index.html" target="_blank" rel="noopener noreferrer">Object disappearance and re-entry</a></li>
-          </ul>
-        </div>
+        <section class="visualization-links" id="more-visualizations" aria-labelledby="visualization-links-title">
+          <h3 id="visualization-links-title">More Visualizations</h3>
+          <div class="visualization-card-grid">
+            <a class="visualization-card" href="https://anonymous.4open.science/r/long-video-review-8d4f/index.html" target="_blank" rel="noopener noreferrer">
+              <span class="visualization-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="40" height="38" rx="6"/><path d="M24 5v38M8 13h4m-4 8h4m-4 8h4m24-16h4m-4 8h4m-4 8h4"/></svg></span>
+              <span class="visualization-title">Extended qualitative comparisons</span>
+              <span class="visualization-action">View examples <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="visualization-card" href="https://anonymous.4open.science/r/unseen-time-review-6b3a/index.html" target="_blank" rel="noopener noreferrer">
+              <span class="visualization-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 12v12l9 5M3 24h7m28 0h7"/></svg></span>
+              <span class="visualization-title">Unseen-time interpolation</span>
+              <span class="visualization-action">View examples <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="visualization-card" href="https://anonymous.4open.science/r/disappear-reenter-review-5c4f/index.html" target="_blank" rel="noopener noreferrer">
+              <span class="visualization-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14h13m-5-5 5 5-5 5M43 34H30m5-5-5 5 5 5"/><rect x="19" y="7" width="10" height="34" rx="3" stroke-dasharray="4 4"/></svg></span>
+              <span class="visualization-title">Object disappearance and re-entry</span>
+              <span class="visualization-action">View examples <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+        </section>
 
         <div class="demo-pair">
           <figure><video controls muted loop playsinline preload="none" poster="static/images/comparison-poster.webp" aria-label="Qualitative method comparison"><source src="static/videos/comparison.mp4" type="video/mp4"></video><figcaption><strong>Qualitative comparison</strong><span>Compare synthesized scene appearance across methods.</span></figcaption></figure>
