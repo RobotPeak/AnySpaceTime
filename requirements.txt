@@ -1,0 +1,12 @@
+# Verified with Python 3.11 on Linux x86_64; PyTorch CUDA 12.8 wheels.
+torch==2.8.0
+torchvision==0.23.0
+xformers==0.0.32.post2
+timm==1.0.25
+numpy==2.4.6
+pillow==13.0.0
+einops==0.8.2
+omegaconf==2.4.0
+lpips==0.1.4
+huggingface_hub==2.4.0
+opencv-python==4.13.0.92

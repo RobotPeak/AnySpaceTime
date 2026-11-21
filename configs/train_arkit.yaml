@@ -1,0 +1,99 @@
+seed: 271828
+dataset:
+  root: ${oc.env:LAGERNVS_DATA,./datasets}/ARKitScenes
+  source: arkit
+  split: train
+  train_configuration: null
+  image_size: 512
+  scene_start: 0
+  max_scenes: null
+  samples_per_epoch: 6800
+  context_views: 8
+  path_points: 8
+  context_sampling_mode: view
+  time_sampling_mode: bounded_range
+  min_time_span: 16
+  max_time_span: 48
+  min_time_gap: 2
+  max_time_gap: 8
+  target_sampling_mode: context_overlap
+  time_normalization: context_range
+  query_context_times_for_identity: false
+  supervise_all_state_times: false
+  context_sampling_schedule: null
+  context_sampling_step_seed: 271828
+  unified_protocol: true
+  split_manifest: null
+  manifest_partition: train
+  num_sampled_views: 8
+  input_mode_weights:
+    view: 1
+  task_targets:
+    view:
+      times: 1
+      views: 8
+      seen_times: 1
+model:
+  checkpoint: ${oc.env:LAGERNVS_BASE,./checkpoints/lagernvs.pt}
+  selected_layers:
+  - 12
+  - 16
+  - 24
+  hidden_dim: 768
+  rank: 24
+  motion_memory_type: full_patch
+  correspondence_layers: 3
+  full_patch_decoder_layers: 2
+  residual_gain_init: 0.1
+  max_time_frequency: 64.0
+  gradient_checkpointing: true
+  synthesis_method: motion_basis
+  renderer_lora:
+    enabled: true
+    rank: 8
+    alpha: 8.0
+    dropout: 0.0
+    lr: 1.0e-06
+    weight_decay: 0.0
+  encoder_lr: 5.0e-06
+  encoder_weight_decay: 0.05
+  encoder_finetune_last_blocks: 0
+loss:
+  l2_loss_weight: 1.0
+  perceptual_loss_weight: 0.5
+  identity_weight: 0.0
+  residual_weight: 0.0
+  basis_ortho_weight: 0.01
+training:
+  steps: 32000
+  batch_size: 1
+  num_workers: 2
+  lr: 5.0e-05
+  min_lr: 1.0e-05
+  warmup_steps: 500
+  weight_decay: 0.05
+  beta1: 0.9
+  beta2: 0.95
+  eps: 1.0e-08
+  grad_clip_norm: 1.0
+  precision: bf16
+  renderer_camera_chunk: 2
+  log_every: 1
+  checkpoint_every: 2000
+  distributed_timeout_seconds: 3600
+output:
+  dir: ./outputs/motionbasis512_r24_arkit
+  metrics_dir: ${output.dir}/logs
+wandb:
+  enabled: false
+  project: DynamicNVS
+  name: motionbasis512_r24_arkit
+  mode: online
+  init_timeout: 300
+  dir: null
+  tags:
+  - '512'
+  - motion-basis
+  - rank24
+  - encoder-frozen
+  - arkit
