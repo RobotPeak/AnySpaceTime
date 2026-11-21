@@ -182,4 +182,9 @@ The upstream file cited by `RMSNorm` in [models/layers/attention.py](models/laye
 
 ## 🙏 Acknowledgements
 
-This project builds on [LagerNVS](https://github.com/facebookresearch/lagernvs) and [VGGT](https://github.com/facebookresearch/vggt). Repository organization was informed by [FL4N](https://github.com/cvlab-kaist/FL4N). README presentation follows the examples of FL4N and [VGGT-S](https://github.com/buaa-colalab/VGGT-S).
+This project is built upon several excellent open-source projects:
+
+- [VGGT](https://github.com/facebookresearch/vggt)
+- [LagerNVS](https://github.com/facebookresearch/lagernvs)
+
+We thank the authors for releasing their code and models to the community.
