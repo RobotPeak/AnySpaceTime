@@ -3,6 +3,11 @@
 <h1>AnySpaceTime: Feed-Forward Spacetime Novel View Synthesis from Arbitrary Observations</h1>
 
 <p>
+  <a href="https://robotpeak.github.io/AnySpaceTime/"><img src="https://img.shields.io/badge/Project-Page-green" alt="Project Page"></a>
+  <img src="https://img.shields.io/badge/arXiv-Coming%20Soon-lightgrey" alt="arXiv — Coming Soon">
+</p>
+
+<p>
   <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
   <a href="#datasets">Datasets</a> &nbsp;·&nbsp;
   <a href="#training">Training</a> &nbsp;·&nbsp;
