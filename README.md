@@ -1,25 +1,65 @@
-# LagerNVS Dynamic
+<div align="center">
 
-Feed-forward dynamic novel-view synthesis from sparse space-time observations, using Motion Basis with full-patch memory. This distribution includes training and inference.
+<h1>AnySpaceTime</h1>
+<h3>Feed-forward Dynamic Novel View Synthesis from Sparse Space-Time Observations</h3>
 
-## Installation and weights
+<p>
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#datasets">Datasets</a> &nbsp;·&nbsp;
+  <a href="#training">Training</a> &nbsp;·&nbsp;
+  <a href="#inference">Inference</a>
+</p>
 
-Use Python 3.11 and a CUDA-capable Linux environment. Create an isolated environment, then run from this directory:
+</div>
+
+**AnySpaceTime** synthesizes target views at query times from calibrated RGB observations. It extends a pretrained static NVS backbone with a Motion Basis branch and a LoRA-adapted renderer.
+
+- **Static visual prior.** A frozen spatial encoder provides features from the reference images.
+- **Factorized temporal adaptation.** Reference-dependent motion bases and target-time coefficients form a low-rank residual on the spatial tokens.
+- **Reusable context encoding.** Spatial features, motion memory and bases are computed once per input set. Consecutive viewpoints at the same time also reuse the adapted tokens.
+
+This repository provides Motion Basis training and inference, with reference training configurations for four dataset families. The configurations are examples, not exact paper-reproduction recipes.
+
+<a id="quick-start"></a>
+## ⚡ Quick Start
+
+### Installation
 
 ```bash
-conda create -p /path/to/env_anyspacetime python=3.11 pip -y
-conda activate /path/to/env_anyspacetime
+git clone https://github.com/RobotPeak/AnySpaceTime.git
+cd AnySpaceTime
+conda create -n anyspacetime python=3.11 pip -y
+conda activate anyspacetime
 python -m pip install --no-cache-dir -r requirements.txt
 python -m pip check
 ```
 
-If system-disk space is limited, put the environment on a data disk and set `TMPDIR` and `CONDA_PKGS_DIRS` to existing directories there before installation. `--no-cache-dir` avoids retaining downloaded wheels.
+Use Linux, a BF16-capable NVIDIA GPU and a driver compatible with CUDA 12.8. The tested requirements include PyTorch 2.8.0, torchvision 0.23.0 and xformers 0.0.32.post2. Their Linux PyPI wheels include the CUDA runtime; a separate CUDA toolkit is not required. Install `ffmpeg` for optional video export.
 
-Requirements pin the tested direct dependencies, including PyTorch 2.8.0, torchvision 0.23.0 and xformers 0.0.32.post2. The Linux PyPI wheels used here include CUDA 12.8 runtime libraries; use a compatible NVIDIA driver and a BF16-capable GPU. A separate CUDA toolkit is not needed for these wheels. Install `ffmpeg` for optional video export. The LPIPS training loss may download pretrained VGG weights on first use; set `TORCH_HOME` to a data-disk directory to keep that cache off the system disk.
+<details>
+<summary>Install on a data disk</summary>
 
-Place the [LagerNVS base weights](https://huggingface.co/facebook/lagernvs_general_512) at `checkpoints/lagernvs.pt`, or set `LAGERNVS_BASE`. Dynamic checkpoints contain branch/adapters and also require the base weights. A public dynamic checkpoint download is not yet provided. Only load trusted checkpoints and selection files.
+```bash
+mkdir -p /path/to/data-disk/conda_pkgs /path/to/data-disk/tmp
+export CONDA_PKGS_DIRS=/path/to/data-disk/conda_pkgs
+export TMPDIR=/path/to/data-disk/tmp
+conda create -p /path/to/data-disk/env_anyspacetime python=3.11 pip -y
+conda activate /path/to/data-disk/env_anyspacetime
+python -m pip install --no-cache-dir -r requirements.txt
+```
 
-## Data preparation
+The LPIPS training loss may download pretrained VGG weights on first use. Set `TORCH_HOME` to a data-disk directory to relocate that cache.
+
+</details>
+
+### Model Weights
+
+Download the [LagerNVS base weights](https://huggingface.co/facebook/lagernvs_general_512) and place the model file at `checkpoints/lagernvs.pt`, or set `LAGERNVS_BASE` to its path. Dynamic weights contain the motion branch and adapters and require these base weights as well.
+
+**Dynamic pretrained weights are not currently provided for download.** Train with a reference configuration below, or supply compatible Motion Basis weights. Only load trusted checkpoints and selection files.
+
+<a id="datasets"></a>
+## 📁 Dataset Preparation
 
 Obtain datasets separately under their own terms. Set `LAGERNVS_DATA` to a root containing:
 
@@ -44,20 +84,28 @@ For ARKit, set `LAGERNVS_ARKIT_PAIRS_ROOT` to the directory containing `Training
 
 ACE Room requires `calibration/zed_extrinsics.json` (or `calibration/zed_poses_0622.json`) and per-take videos. ACE Table requires `HOI/raw/camera_array_aniposelib/` and `HOI/videos/gopro/`, or those paths directly under its root. Loaders expect prepared layouts, not arbitrary raw archives; see [source adapters](data/sources/).
 
-## Training
+<a id="training"></a>
+## 🏋️ Training
+
+Set the data and base-model paths, then choose a dataset configuration:
 
 ```bash
 export LAGERNVS_DATA=/path/to/datasets
 export LAGERNVS_BASE=/path/to/lagernvs/model.pt
+
+# Single GPU
 python train.py --config configs/train_syncam.yaml
+
+# Multiple GPUs: adjust the process count to your available GPUs
 torchrun --standalone --nproc_per_node=8 train.py --config configs/train_syncam.yaml
 ```
 
-Choose one of the four configurations above. All use Motion Basis R24, 512 resolution and batch size 1 per GPU. Training duration is configurable in each YAML. They are per-dataset recipes, not a cross-dataset mixture or completed experiments. ACE uses one subset per step, synchronized across DDP ranks. GPU count and batch size change the sample budget.
+The four configurations use Motion Basis R24, 512 resolution and batch size 1 per GPU. Training duration is configured in each YAML. ACE uses one subset per step, synchronized across DDP ranks; GPU count and batch size change the sample budget. Outputs are written under `outputs/`.
 
-Resume with `--resume-checkpoint /path/to/checkpoint_latest.pt`, keeping the same GPU count, batch size and training settings. Use `--init-checkpoint` only to initialize a new stage with a fresh optimizer/schedule; these flags are mutually exclusive. Checkpoints, resolved config and training-loss logs are written under `outputs/`.
+Resume with `--resume-checkpoint /path/to/checkpoint_latest.pt`, keeping the same GPU count, batch size and training settings. Use `--init-checkpoint` to start a new stage with a fresh optimizer and schedule. The two flags are mutually exclusive.
 
-## Sampling controls
+<details>
+<summary>Input-mode ratios and task-dependent supervision</summary>
 
 Each dataset config defines `dataset.input_mode_weights`: nonnegative relative weights, normalized automatically. Dynamic defaults are `time: 20, view: 10, diagonal: 50, synchronized: 10, asynchronous: 10`; ARKit supports only `view: 1`. The choice is deterministic from source, seed and global step, shared across workers and DDP ranks. Ratios are sampling probabilities, not exact short-cycle quotas. Legacy `unified_task_cycle` still preserves its original order when weights are absent.
 
@@ -67,7 +115,33 @@ Modes use eight inputs: `view` shares one time; `time` shares one camera; `diago
 
 Targets are decoded from the sampled coordinates, and RGB losses are averaged over the actual target grid. Modes may have different grid sizes, but all samples in one optimizer step share a mode and shape. ACE subsets may override `input_mode_weights` and `task_targets` under their `dataset.mix.sources` entries; subset weights and input-mode weights are independent. Keep these settings and the seed unchanged when resuming a run.
 
-## Inference
+</details>
+
+<a id="inference"></a>
+## 🎬 Inference
+
+Provide calibrated context images and target camera/time queries in `scene.json` using the format below. For the reference configurations, inputs are eight RGB images at 512 × 512 resolution. Target RGB images are not needed.
+
+```bash
+python inference.py \
+  --checkpoint checkpoints/dynamic.pt \
+  --base-checkpoint checkpoints/lagernvs.pt \
+  --input scene.json \
+  --output outputs/render
+```
+
+Add `--video-fps 24` to encode the PNG sequence as a video using FFmpeg. Query order controls video order; choose a new output directory for each invocation.
+
+| Output | Description |
+| --- | --- |
+| `000000.png`, `000001.png`, … | One rendered image per query |
+| `render.json` | Input specification and completion status |
+| `render.mp4` | Optional video export |
+
+For **fixed-time, varying-view** rendering, keep query times equal and vary camera poses. For **fixed-pose, varying-time** rendering, keep poses and intrinsics equal and vary times. A repeated camera ID alone does not guarantee a fixed pose.
+
+<details>
+<summary>Scene JSON, camera conventions and time normalization</summary>
 
 Prepare `scene.json` with `"time_convention": "normalized"`, a `context` list and a `queries` list. Target RGB images are not required; poses and intrinsics must already be calibrated.
 
@@ -90,22 +164,22 @@ normalized_time = (frame_index - start) / span
 
 Use a common frame-index unit, not raw seconds or independently normalized clips. Older `source_range` checkpoints use `frame_index / (source_num_frames - 1)`; static observations use zero time. Convert NumPy arrays to lists when writing JSON.
 
-```bash
-python inference.py --checkpoint checkpoints/dynamic.pt \
-  --base-checkpoint checkpoints/lagernvs.pt --input scene.json \
-  --output outputs/render --video-fps 24
-```
 
-For fixed-time/varying-view rendering, keep query times equal and vary poses. For fixed-pose/varying-time rendering, keep full poses and intrinsics equal and vary times; a repeated camera ID need not imply a fixed pose.
+</details>
 
-Spatial tokens, motion tokens and bases are computed once per input set and reused for all queries. Consecutive queries at the same time also reuse adapted tokens; only the last time is cached to bound memory. Outputs are numbered PNGs, `render.json`, and optional `render.mp4`. Query order controls video order; use a new output directory for each invocation. Rendering requires BF16 CUDA and xformers.
+<details>
+<summary>Verified environment and execution checks</summary>
 
 Verified in a fresh Python 3.11 environment with the pinned requirements, CUDA 12.8 wheels and RTX 4090 D GPUs: Motion Basis inference at 512 resolution with eight context images, all five input modes in short SynCam training, and short ARKit, Ego-Exo4D and ACE Room/Table training. Saving checkpoints, restoring optimizer/scheduler state, and two-GPU ACE training were exercised. These are execution checks, not full training runs or paper-quality reproduction; bitwise-identical sampling after resume is not guaranteed.
 
-## License
+</details>
 
-Based on [LagerNVS](https://github.com/facebookresearch/lagernvs) and [VGGT](https://github.com/facebookresearch/vggt). The [FAIR Noncommercial Research License](LICENSE) is retained for LagerNVS-derived material. Bundled third-party components also carry their own terms: [VGGT](LICENSE.VGGT.txt), [Apache-2.0](LICENSE.Apache-2.0.txt), [timm](LICENSE.timm.txt), [PyTorch3D BSD](LICENSE.PyTorch3D.txt), and [DiT CC-BY-NC-4.0](LICENSE.DiT-CC-BY-NC-4.0.txt). See [third-party notices](THIRD_PARTY_NOTICES.txt) for scope and attribution.
+## 📄 License
 
-**Release issue:** the source cited by `RMSNorm` in `models/layers/attention.py` declares [GPL-3.0](LICENSE.GPL-3.0.txt). Its compatibility with the FAIR noncommercial distribution terms remains unresolved; adding license texts does not resolve that issue. See the notices before public redistribution.
+The [FAIR Noncommercial Research License](LICENSE) is retained for LagerNVS-derived material. Third-party components, external datasets and downloaded weights retain their respective terms and source notices.
 
-Repository organization was informed by [FL4N](https://github.com/cvlab-kaist/FL4N); its model and evaluation code are not included. External datasets, dependencies and downloaded weights retain their respective terms.
+The upstream file cited by `RMSNorm` in [models/layers/attention.py](models/layers/attention.py) declares GPL-3.0. Its compatibility with the FAIR noncommercial distribution terms remains unresolved.
+
+## 🙏 Acknowledgements
+
+This project builds on [LagerNVS](https://github.com/facebookresearch/lagernvs) and [VGGT](https://github.com/facebookresearch/vggt). Repository organization was informed by [FL4N](https://github.com/cvlab-kaist/FL4N). README presentation follows the examples of FL4N and [VGGT-S](https://github.com/buaa-colalab/VGGT-S).
