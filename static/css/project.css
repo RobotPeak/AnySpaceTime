@@ -79,6 +79,8 @@ button { font-family: inherit; }
 .resource-grid { padding-top: 2.1rem; }
 .resource-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 8rem)); justify-content: center; gap: clamp(.5rem, 4vw, 4rem); }
 .resource-grid .resource-card { width: 100%; }
+.model-requirements { margin: .85rem 1rem 0; text-align: center; font-size: .875rem; color: var(--muted); }
+.model-requirements a { color: var(--masthead-accent-ink, var(--accent)); text-decoration: underline; text-underline-offset: .15em; }
 .media-preview-modal { max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; padding: 1.5rem; border: 0; background: transparent; color: var(--heading); }
 .results-tabs button, .dataset-tabs button, .metric-buttons button { scroll-margin-top: 8rem; }
 .media-preview-modal::backdrop { background: transparent; }
