@@ -1,6 +1,5 @@
 /* Small project-specific improvements to the Colalab template. */
 (() => {
-  const hero = document.querySelector('[data-hero]');
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const galleryVideos = Array.from(document.querySelectorAll('[data-carousel-slide] video'));
 
@@ -32,15 +31,22 @@
     });
   });
 
-  document.querySelector('[data-back-to-hero]')?.addEventListener('click', event => {
-    event.preventDefault();
-    window.ProjectHero?.reset();
-  });
+  const explorer = document.getElementById('view-time-explorer');
+  let explorerSize;
+  function fitExplorer() {
+    explorerSize?.disconnect();
+    const main = explorer.contentDocument?.querySelector('main');
+    if (!main) return;
+    const resize = () => { explorer.style.height = Math.ceil(main.getBoundingClientRect().height) + 'px'; };
+    explorerSize = new ResizeObserver(resize);
+    explorerSize.observe(main);
+    resize();
+  }
+  explorer.addEventListener('load', fitExplorer);
+  fitExplorer();
 
-  // Open section links directly without forcing an introductory animation.
-  if (location.hash && location.hash !== '#top' && hero) {
-    hero.classList.add('is-collapsed');
-    document.body.classList.add('hero-collapsed');
-    requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView());
+  if (location.hash && location.hash !== '#top') {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) requestAnimationFrame(() => target.scrollIntoView());
   }
 })();

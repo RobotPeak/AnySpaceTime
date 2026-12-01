@@ -30,13 +30,39 @@
   </script>
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/template.css">
-  <link rel="stylesheet" href="static/css/project.css?v=compact-visualizations-2">
+  <link rel="stylesheet" href="static/css/project.css?v=desktop-cover-1">
+  <link rel="stylesheet" href="static/css/cover.css?v=video-wall-5">
+  <script type="module" src="static/js/cover.js?v=video-wall-1"></script>
   <script defer src="static/js/template.js"></script>
   <script defer src="static/js/results.js"></script>
   <script defer src="static/js/project.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#overview">Skip to content</a>
+  <a class="skip-link" href="#intro">Skip to content</a>
+  <header class="cover-poster" id="top" aria-label="AnySpaceTime project cover">
+    <div class="cover-projection" aria-hidden="true">
+      <div class="cover-cell"><video src="static/videos/cover/face-paint.mp4" poster="static/videos/cover/face-paint.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="cover-cell"><video src="static/videos/cover/guitar.mp4" poster="static/videos/cover/guitar.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="cover-cell"><video src="static/videos/cover/car.mp4" poster="static/videos/cover/car.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="cover-cell"><video src="static/videos/cover/climbing.mp4" poster="static/videos/cover/climbing.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="cover-cell"><video src="static/videos/cover/soccer.mp4" poster="static/videos/cover/soccer.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="cover-cell"><video src="static/videos/cover/flame-steak.mp4" poster="static/videos/cover/flame-steak.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="cover-cell"><video src="static/videos/cover/piano.mp4" poster="static/videos/cover/piano.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="cover-cell"><video src="static/videos/cover/cooking.mp4" poster="static/videos/cover/cooking.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="cover-cell"><video src="static/videos/cover/horse.mp4" poster="static/videos/cover/horse.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="cover-cell"><video src="static/videos/cover/dance.mp4" poster="static/videos/cover/dance.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="cover-cell"><video src="static/videos/cover/tabletop.mp4" poster="static/videos/cover/tabletop.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="cover-cell"><video src="static/videos/cover/flames.mp4" poster="static/videos/cover/flames.jpg" muted loop playsinline preload="none"></video></div>
+    </div>
+    <img class="cover-hero-logo" src="cologo/cologo.png" alt="Colalab">
+    <div class="cover-cola-surface" aria-hidden="true"></div>
+    <div class="cover-heading">
+      <p class="cover-name">AnySpaceTime</p>
+      <p class="cover-subtitle">Feed-Forward Spacetime Novel View Synthesis<br> from Arbitrary Observations</p>
+      <p class="cover-contribution">The first latent-space feed-forward NVS model for dynamic scenes.</p>
+    </div>
+  </header>
+
   <nav class="page-nav" aria-label="Page sections">
     <div class="page-nav-inner">
       <a href="#top" class="page-nav-brand">
@@ -72,62 +98,31 @@
   </button>
 
   <main>
-    <section class="project-hero" id="top" data-hero>
-      <div class="hero-bubbles" aria-hidden="true">
-        <span class="bubble bubble-1"></span>
-        <span class="bubble bubble-2"></span>
-        <span class="bubble bubble-3"></span>
-        <span class="bubble bubble-4"></span>
-        <span class="bubble bubble-5"></span>
-        <span class="bubble bubble-6"></span>
-        <span class="bubble bubble-7"></span>
-        <span class="bubble bubble-8"></span>
-        <span class="bubble bubble-9"></span>
-        <span class="bubble bubble-10"></span>
-        <span class="bubble bubble-11"></span>
-        <span class="bubble bubble-12"></span>
-        <span class="bubble bubble-13"></span>
-        <span class="bubble bubble-14"></span>
-        <span class="bubble bubble-15"></span>
-        <span class="bubble bubble-16"></span>
-        <span class="bubble bubble-17"></span>
-        <span class="bubble bubble-18"></span>
-        <span class="bubble bubble-19"></span>
-        <span class="bubble bubble-20"></span>
-      </div>
-      <div class="hero-title-wrap">
-        <div class="hero-logo-block" aria-hidden="true">
-          <div class="hero-logo-shell">
-            <img src="cologo/cologo.png" alt="" class="hero-logo-image">
-          </div>
-        </div>
-      </div>
-      <div class="cola-surface" aria-hidden="true">
-        <div class="cola-wave cola-wave-back"></div>
-        <div class="cola-wave cola-wave-front"></div>
-      </div>
-      <div class="hero-title-in-cola">
-        <h1 class="publication-title publication-title-cola" data-hero-title>
-          <span class="title-mark">AnySpaceTime</span><span class="hero-subtitle">Feed-Forward Spacetime Novel View Synthesis<br class="desktop-break"> from Arbitrary Observations</span>
-        </h1>
-      </div>
-      <a class="hero-explore" href="#intro" data-hero-explore>Explore the project <span aria-hidden="true">↓</span></a>
-    </section>
-
-
     <section class="after-hero" id="intro">
       <div class="container content-narrow">
-        <div class="collapsed-title-bar" data-collapsed-title>
-          <h2 class="collapsed-title"><span class="title-mark">AnySpaceTime:</span> Feed-Forward Spacetime Novel View Synthesis from Arbitrary Observations</h2>
-          <div class="after-hero-cola" aria-hidden="true">
-            <div class="after-hero-cola-wave after-hero-cola-wave-back"></div>
-            <div class="after-hero-cola-wave after-hero-cola-wave-front"></div>
-          </div>
-        </div>
+        <header class="paper-heading">
+          <h1 id="project-title">
+            <span class="paper-name">AnySpaceTime<span class="sr-only">:</span></span>
+            <span class="paper-subtitle">Feed-Forward Spacetime Novel View Synthesis from Arbitrary Observations</span>
+          </h1>
+          <p class="paper-contribution">The first latent-space feed-forward NVS model for dynamic scenes.</p>
+        </header>
         <div class="authors-block">
-          <p class="team-label">Anonymous Authors</p>
-          <p class="project-tagline">Any view. Any time. Any observation.</p>
-          <p class="project-summary">Query time and viewpoint independently, in a single feed-forward pass.</p>
+          <div class="paper-authors" aria-label="Authors">
+            <span>Qingshan Li<sup>1*</sup></span>
+            <span>Wenbo Li<sup>2*</sup></span>
+            <span>King Man Tam<sup>3</sup></span>
+            <span>Bohao Zhang<sup>1</sup></span>
+            <span>Mingde Yao<sup>2</sup></span>
+            <span>Wenge Rong<sup>1†</sup></span>
+            <span>Si Liu<sup>1†</sup></span>
+            <span>Linjiang Huang<sup>1†</sup></span>
+          </div>
+          <p class="paper-affiliations">
+            <span><sup>1</sup>Beihang University</span>
+            <span><sup>2</sup>The Chinese University of Hong Kong</span>
+            <span><sup>3</sup>Institute of Science Tokyo</span>
+          </p>
         </div>
         <div class="resource-grid">
           <div class="resource-card resource-pending" aria-disabled="true" aria-label="arXiv, coming soon">
@@ -161,7 +156,7 @@
         <span class="section-kicker">01 / Overview</span>
         <h2 class="section-title">Space and time, in one model.</h2>
         <p class="lead-paragraph">We introduce <strong>AnySpaceTime</strong>, a unified feed-forward framework for <strong>Space-Time Novel View Synthesis</strong>. Given posed and timestamped images sampled across viewpoints and time, it synthesizes a target image at an independently specified camera pose and time within the observed temporal interval.</p>
-        <figure class="paper-figure teaser-figure"><img src="static/images/teaser.webp" width="2400" alt="AnySpaceTime synthesizes target views and times from sparse posed and timestamped reference observations."><figcaption>One reference set. Independent queries in space and time.</figcaption></figure>
+        <figure class="paper-figure teaser-figure"><img src="static/images/teaser.webp" width="2400" height="1334" alt="AnySpaceTime synthesizes target views and times from sparse posed and timestamped reference observations."><figcaption>One reference set. Independent queries in space and time.</figcaption></figure>
         <div class="capability-grid">
           <article class="capability-card"><span class="capability-number">01</span><h3>Change the viewpoint</h3><p>Freeze the scene state and explore it from different camera viewpoints.</p><span class="capability-axis">Fixed time · Novel views</span></article>
           <article class="capability-card"><span class="capability-number">02</span><h3>Change the time</h3><p>Keep the camera fixed and query different moments within the reference interval.</p><span class="capability-axis">Fixed view · Novel times</span></article>
@@ -175,7 +170,7 @@
         <span class="section-kicker">02 / Unified observations</span>
         <h2 class="section-title">Different captures. A shared formulation.</h2>
         <p class="body-paragraph">Every observation is an RGB image paired with a timestamp and camera parameters. This common representation unifies static multi-view images, monocular dynamic sequences, and synchronous or asynchronous multi-camera captures.</p>
-        <figure class="paper-figure"><img src="static/images/unified-observation.webp" width="2400" loading="lazy" alt="Four supported observation patterns: static multi-view, monocular video, synchronous multi-view, and asynchronous multi-view."><figcaption>The same model handles four observation patterns without a fixed camera layout or synchronized, contiguous frames.</figcaption></figure>
+        <figure class="paper-figure"><img src="static/images/unified-observation.webp" width="2400" height="1273" loading="lazy" alt="Four supported observation patterns: static multi-view, monocular video, synchronous multi-view, and asynchronous multi-view."><figcaption>The same model handles four observation patterns without a fixed camera layout or synchronized, contiguous frames.</figcaption></figure>
         <div class="observation-grid">
           <div><span class="observation-dot dot-static"></span><h3>Static multi-view</h3><p>Different viewpoints, one scene state.</p></div>
           <div><span class="observation-dot dot-video"></span><h3>Monocular video</h3><p>A moving camera and a changing scene.</p></div>
@@ -191,14 +186,14 @@
         <span class="section-kicker">03 / Method</span>
         <h2 class="section-title">Preserve space. Adapt time. Render.</h2>
         <p class="body-paragraph">Our key idea is to decouple spatial representation from temporal adaptation. A frozen pretrained NVS encoder preserves spatial knowledge, while a lightweight motion branch updates latent features for the target time. A LoRA-adapted renderer then synthesizes the queried viewpoint.</p>
-        <figure class="paper-figure"><img src="static/images/framework.webp" width="2400" loading="lazy" alt="AnySpaceTime architecture: frozen spatial encoder, motion encoder, shared motion bases, target-time-conditioned coefficient decoder, and LoRA-adapted renderer."><figcaption>The target time controls the latent update; the target camera controls rendering.</figcaption></figure>
+        <figure class="paper-figure"><img src="static/images/framework.webp" width="2400" height="1025" loading="lazy" alt="AnySpaceTime architecture: frozen spatial encoder, motion encoder, shared motion bases, target-time-conditioned coefficient decoder, and LoRA-adapted renderer."><figcaption>The target time controls the latent update; the target camera controls rendering.</figcaption></figure>
         <div class="method-summary-grid">
           <article><span class="eyebrow-label">01 / Spatial prior</span><h3>A frozen spatial encoder</h3><p>Extract spatial tokens and intermediate features from the posed reference images.</p></article>
           <article><span class="eyebrow-label">02 / Temporal adaptation</span><h3>Shared bases, local coefficients</h3><p>Combine scene-shared motion bases with source-local coefficients conditioned on the target time.</p></article>
           <article><span class="eyebrow-label">03 / Target rendering</span><h3>A camera-conditioned decoder</h3><p>Add the motion residual to the spatial tokens and render with a LoRA-adapted decoder.</p></article>
         </div>
         <div class="method-note"><strong>RGB supervision only.</strong> No depth, optical flow, or 3D motion annotations are required.</div>
-        <figure class="paper-figure coefficient-figure"><img src="static/images/motion-coefficient.webp" width="2000" loading="lazy" alt="Reference images and spatially selective motion coefficient maps, with stronger responses around the moving person."><figcaption>At a fixed target time, motion coefficient responses concentrate around moving regions and remain weak for the time-aligned reference.</figcaption></figure>
+        <figure class="paper-figure coefficient-figure"><img src="static/images/motion-coefficient.webp" width="2000" height="838" loading="lazy" alt="Reference images and spatially selective motion coefficient maps, with stronger responses around the moving person."><figcaption>At a fixed target time, motion coefficient responses concentrate around moving regions and remain weak for the time-aligned reference.</figcaption></figure>
       </div>
     </section>
 
@@ -207,6 +202,8 @@
         <span class="section-kicker">04 / In motion</span>
         <h2 class="section-title">Explore the results.</h2>
         <p class="body-paragraph">Compare synthesized outputs and inspect the reference observations.</p>
+
+        <iframe id="view-time-explorer" title="Interactive view and time comparison" src="interactive-demo/index.html"></iframe>
 
         <section class="visualization-links" id="more-visualizations" aria-labelledby="visualization-links-title">
           <h3 id="visualization-links-title">More Visualizations</h3>
@@ -233,8 +230,8 @@
           <figure><video controls muted loop playsinline preload="none" poster="static/images/comparison-poster.webp" aria-label="Qualitative method comparison"><source src="static/videos/comparison.mp4" type="video/mp4"></video><figcaption><strong>Qualitative comparison</strong><span>Compare synthesized scene appearance across methods.</span></figcaption></figure>
           <figure><video controls muted loop playsinline preload="none" poster="static/images/inputs-4cam-poster.webp" aria-label="Four-camera reference observations"><source src="static/videos/inputs-4cam.mp4" type="video/mp4"></video><figcaption><strong>Reference observations</strong><span>Inspect the input views from four cameras.</span></figcaption></figure>
         </div>
-        <figure class="paper-figure"><img src="static/images/fixed-time.webp" width="2400" loading="lazy" alt="Qualitative comparisons with varying target viewpoints at a fixed target time."><figcaption><strong>Fixed time, changing viewpoint.</strong> Novel-view synthesis for a specified scene state.</figcaption></figure>
-        <figure class="paper-figure"><img src="static/images/fixed-view.webp" width="2400" loading="lazy" alt="Qualitative comparisons with varying target times at a fixed camera viewpoint."><figcaption><strong>Fixed viewpoint, changing time.</strong> Temporal synthesis within the reference interval.</figcaption></figure>
+        <figure class="paper-figure"><img src="static/images/fixed-time.webp" width="2400" height="1449" loading="lazy" alt="Qualitative comparisons with varying target viewpoints at a fixed target time."><figcaption><strong>Fixed time, changing viewpoint.</strong> Novel-view synthesis for a specified scene state.</figcaption></figure>
+        <figure class="paper-figure"><img src="static/images/fixed-view.webp" width="2400" height="1449" loading="lazy" alt="Qualitative comparisons with varying target times at a fixed camera viewpoint."><figcaption><strong>Fixed viewpoint, changing time.</strong> Temporal synthesis within the reference interval.</figcaption></figure>
       </div>
     </section>
 
@@ -259,23 +256,21 @@
           </div>
           <noscript><p class="results-caption">Enable JavaScript for the interactive comparisons. The paper link will be added when available.</p></noscript>
         </div>
-        <div class="result-note-grid"><article><h3>Asynchronous references</h3><p>On Neural 3D Video, PSNR improves by <strong>1.20 dB</strong> over the strongest baseline with asynchronous multi-view observations.</p></article><article><h3>Preserved static capability</h3><p>Across three static NVS benchmarks, AnySpaceTime remains within <strong>0.47 dB</strong> of its pretrained LagerNVS backbone.</p></article></div>
       </div>
     </section>
 
     <section class="section citation-section" id="citation">
       <div class="container content-wide">
         <div class="bibtex-header"><h2 class="section-title no-accent">Citation</h2><button class="copy-bibtex-btn" type="button" onclick="copyBibTeX()" title="Copy BibTeX to clipboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m0 16H10V7h9z"/></svg><span class="copy-text" aria-live="polite">Copy</span></button></div>
-        <p class="citation-note">Anonymous manuscript. Citation details will be updated with the public release.</p>
         <pre id="bibtex-code"><code>@misc{anyspacetime,
   title = {AnySpaceTime: Feed-Forward Spacetime Novel View Synthesis from Arbitrary Observations},
-  author = {{Anonymous Authors}},
+  author = {Li, Qingshan and Li, Wenbo and Tam, King Man and Zhang, Bohao and Yao, Mingde and Rong, Wenge and Liu, Si and Huang, Linjiang},
   note = {Project manuscript}
 }</code></pre>
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="container content-wide"><div class="content has-text-centered"><p>AnySpaceTime · Anonymous Authors</p><p class="template-credit">Built with the Colalab project page template.</p><a class="footer-top" href="#top" data-back-to-hero>Back to top ↑</a></div></div></footer>
+  <footer class="footer"><div class="container content-wide"><div class="content has-text-centered"><p>AnySpaceTime</p><p class="template-credit">Built with the Colalab project page template.</p><a class="footer-top" href="#top">Back to top ↑</a></div></div></footer>
   <dialog class="media-preview-modal" data-media-preview-modal aria-label="Media preview" hidden>
     <button class="media-preview-backdrop" type="button" aria-label="Close preview" data-media-preview-close tabindex="-1"></button>
     <figure class="media-preview-frame">

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AnySpaceTime · View × time explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="comparison-scenes.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>AnySpaceTime <small>View × time explorer</small></h1>
+  <section class="card" aria-label="Interactive scene comparison">
+    <div class="dataset-control"><label for="dataset">Dataset</label><span class="select-field"><select id="dataset"></select></span></div>
+    <div class="dataset-control"><label for="protocol">Observation setting</label><span class="select-field"><select id="protocol"></select></span></div>
+    <nav id="gallery" aria-label="Scenes"></nav>
+    <div class="explorer">
+      <aside>
+        <strong class="time">Time →</strong>
+        <div id="pad"><strong class="view">View →</strong><div id="grid" aria-label="View by time"></div></div>
+        <div class="legend"><span><i class="context"></i>reference frame</span><span><i></i>rendered frame</span><span><i class="current"></i>current cell</span></div>
+        <p>Hover to pick a cell. Tap to hold.</p>
+        <button id="play" type="button">Pause autoplay</button>
+      </aside>
+      <div id="panels">
+        <figure><img id="prediction" data-model="ours" alt="AnySpaceTime"><figcaption>AnySpaceTime</figcaption></figure>
+        <figure><img id="truth" data-model="gt" alt="Ground truth"><figcaption>Ground truth</figcaption></figure>
+        <figure><img data-model="c4g" alt="C4G reconstruction"><figcaption>C4G<sup>†</sup></figcaption></figure>
+        <figure><img data-model="neoverse_reconstructor" alt="NeoVerse reconstruction"><figcaption>NeoVerse<sup>†</sup></figcaption></figure>
+        <figure><img data-model="movies" alt="MoVieS"><figcaption>MoVieS</figcaption></figure>
+        <figure><img data-model="4dgt" alt="4DGT"><figcaption>4DGT</figcaption></figure>
+      </div>
+    </div>
+    <small class="model-note">† C4G and NeoVerse use feed-forward reconstruction without refinement.</small>
+    <output id="frame-error"></output>
+    <details><summary>Reference observations (<span id="input-count"></span>)</summary><div id="inputs"></div></details>
+  </section>
+</main>
+</body></html>
