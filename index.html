@@ -31,12 +31,12 @@
   </script>
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/template.css">
-  <link rel="stylesheet" href="static/css/project.css?v=integrated-demo-1">
+  <link rel="stylesheet" href="static/css/project.css?v=paper-details-1">
   <link rel="stylesheet" href="static/css/cover.css?v=preview-1">
   <script type="module" src="static/js/cover.js?v=preview-1"></script>
   <script defer src="static/js/template.js"></script>
   <script defer src="static/js/results.js"></script>
-  <script defer src="static/js/project.js"></script>
+  <script defer src="static/js/project.js?v=teaser-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#intro">Skip to content</a>
@@ -149,28 +149,26 @@
 
     <section class="media-band project-video-band" id="project-video" aria-label="Project video">
       <div class="container content-wide">
-        <div class="project-video-card"><div class="project-video-title"><span class="eyebrow-label">Project video</span><h3>AnySpaceTime in action</h3></div><video controls playsinline preload="none" poster="static/images/demo-poster.webp" aria-label="AnySpaceTime project demonstration"><source src="static/videos/Demo.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/Demo.mp4">Download the demo.</a></video></div>
+        <div class="project-video-card"><div class="project-video-title"><h2>Teaser video</h2></div><video data-autoplay controls muted playsinline preload="none" poster="static/images/demo-poster.webp" aria-label="AnySpaceTime project demonstration"><source src="static/videos/Demo.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/Demo.mp4">Download the demo.</a></video></div>
       </div>
     </section>
 
     <section class="section content-section" id="overview">
       <div class="container content-wide">
-        <span class="section-kicker">01 / Overview</span>
-        <h2 class="section-title">Space and time, in one model.</h2>
+        <h2 class="section-title">Spacetime novel view synthesis</h2>
         <p class="lead-paragraph">We introduce <strong>AnySpaceTime</strong>, a unified feed-forward framework for <strong>Space-Time Novel View Synthesis</strong>. Given posed and timestamped images sampled across viewpoints and time, it synthesizes a target image at an independently specified camera pose and time within the observed temporal interval.</p>
-        <figure class="paper-figure teaser-figure"><img src="static/images/teaser.webp" width="2400" height="1334" alt="AnySpaceTime synthesizes target views and times from sparse posed and timestamped reference observations."><figcaption>One reference set. Independent queries in space and time.</figcaption></figure>
+        <figure class="paper-figure teaser-figure"><img src="static/images/teaser.webp" width="2400" height="1334" alt="AnySpaceTime synthesizes target views and times from sparse posed and timestamped reference observations."><figcaption>Each sequence uses the same reference images as the target camera or time changes.</figcaption></figure>
         <div class="capability-grid">
-          <article class="capability-card"><span class="capability-number">01</span><h3>Change the viewpoint</h3><p>Freeze the scene state and explore it from different camera viewpoints.</p><span class="capability-axis">Fixed time · Novel views</span></article>
-          <article class="capability-card"><span class="capability-number">02</span><h3>Change the time</h3><p>Keep the camera fixed and query different moments within the reference interval.</p><span class="capability-axis">Fixed view · Novel times</span></article>
-          <article class="capability-card"><span class="capability-number">03</span><h3>Change both</h3><p>Specify the target camera and time together, from irregular observations.</p><span class="capability-axis">Novel views · Novel times</span></article>
+          <article class="capability-card"><h3>Change the viewpoint</h3><p>Freeze the scene state and explore it from different camera viewpoints.</p><span class="capability-axis">Fixed time · Novel views</span></article>
+          <article class="capability-card"><h3>Change the time</h3><p>Keep the camera fixed and query different moments within the reference interval.</p><span class="capability-axis">Fixed view · Novel times</span></article>
+          <article class="capability-card"><h3>Change both</h3><p>Specify the target camera and time together, from irregular observations.</p><span class="capability-axis">Novel views · Novel times</span></article>
         </div>
       </div>
     </section>
 
     <section class="section content-section" id="observations">
       <div class="container content-wide">
-        <span class="section-kicker">02 / Unified observations</span>
-        <h2 class="section-title">Different captures. A shared formulation.</h2>
+        <h2 class="section-title">Supported observation settings</h2>
         <p class="body-paragraph">Every observation is an RGB image paired with a timestamp and camera parameters. This common representation unifies static multi-view images, monocular dynamic sequences, and synchronous or asynchronous multi-camera captures.</p>
         <figure class="paper-figure"><img src="static/images/unified-observation.webp" width="2400" height="1273" loading="lazy" alt="Four supported observation patterns: static multi-view, monocular video, synchronous multi-view, and asynchronous multi-view."><figcaption>The same model handles four observation patterns without a fixed camera layout or synchronized, contiguous frames.</figcaption></figure>
         <div class="observation-grid">
@@ -185,24 +183,22 @@
 
     <section class="section content-section" id="method">
       <div class="container content-wide">
-        <span class="section-kicker">03 / Method</span>
-        <h2 class="section-title">Preserve space. Adapt time. Render.</h2>
+        <h2 class="section-title">How AnySpaceTime renders a target view</h2>
         <p class="body-paragraph">Our key idea is to decouple spatial representation from temporal adaptation. A frozen pretrained NVS encoder preserves spatial knowledge, while a lightweight motion branch updates latent features for the target time. A LoRA-adapted renderer then synthesizes the queried viewpoint.</p>
-        <figure class="paper-figure"><img src="static/images/framework.webp" width="2400" height="1025" loading="lazy" alt="AnySpaceTime architecture: frozen spatial encoder, motion encoder, shared motion bases, target-time-conditioned coefficient decoder, and LoRA-adapted renderer."><figcaption>The target time controls the latent update; the target camera controls rendering.</figcaption></figure>
+        <figure class="paper-figure"><img src="static/images/framework.webp" width="2400" height="1025" loading="lazy" alt="AnySpaceTime architecture: frozen spatial encoder, motion encoder, shared motion bases, target-time-conditioned coefficient decoder, and LoRA-adapted renderer."><figcaption>The motion branch updates spatial features for the target time. The renderer uses these features and the target camera pose to synthesize an image.</figcaption></figure>
         <div class="method-summary-grid">
-          <article><span class="eyebrow-label">01 / Spatial prior</span><h3>A frozen spatial encoder</h3><p>Extract spatial tokens and intermediate features from the posed reference images.</p></article>
-          <article><span class="eyebrow-label">02 / Temporal adaptation</span><h3>Shared bases, local coefficients</h3><p>Combine scene-shared motion bases with source-local coefficients conditioned on the target time.</p></article>
-          <article><span class="eyebrow-label">03 / Target rendering</span><h3>A camera-conditioned decoder</h3><p>Add the motion residual to the spatial tokens and render with a LoRA-adapted decoder.</p></article>
+          <article><span class="eyebrow-label">Spatial prior</span><h3>A frozen spatial encoder</h3><p>Extract spatial tokens and intermediate features from the posed reference images.</p></article>
+          <article><span class="eyebrow-label">Temporal adaptation</span><h3>Shared bases, local coefficients</h3><p>Combine scene-shared motion bases with source-local coefficients conditioned on the target time.</p></article>
+          <article><span class="eyebrow-label">Target rendering</span><h3>A camera-conditioned decoder</h3><p>Add the motion residual to the spatial tokens and render with a LoRA-adapted decoder.</p></article>
         </div>
-        <div class="method-note"><strong>RGB supervision only.</strong> No depth, optical flow, or 3D motion annotations are required.</div>
+        <p class="method-note"><strong>Training supervision.</strong> The model learns from RGB images alone.</p>
       </div>
     </section>
 
     <section class="section content-section" id="demos">
       <div class="container content-wide">
-        <span class="section-kicker">04 / In motion</span>
-        <h2 class="section-title">Explore the results.</h2>
-        <p class="body-paragraph">Compare synthesized outputs and inspect the reference observations.</p>
+        <h2 class="section-title">Interactive comparisons</h2>
+        <p class="body-paragraph">Select a scene, then choose a viewpoint and time to compare predictions with the captured frame.</p>
 
         <iframe id="view-time-explorer" title="Interactive view and time comparison" src="interactive-demo/index.html?v=integrated-demo-1"></iframe>
 
@@ -236,8 +232,7 @@
 
     <section class="section content-section" id="results">
       <div class="container content-wide">
-        <span class="section-kicker">05 / Evaluation</span>
-        <h2 class="section-title">One model, across settings.</h2>
+        <h2 class="section-title">Benchmark results</h2>
         <p class="body-paragraph">With monocular-video observations, AnySpaceTime achieves the best PSNR, SSIM, and LPIPS among the evaluated methods on all three dynamic-scene benchmarks.</p>
         <div class="highlight-metrics">
           <article><span>Neural 3D Video</span><strong>+3.92 <small>dB</small></strong><p>PSNR over the strongest baseline</p></article>

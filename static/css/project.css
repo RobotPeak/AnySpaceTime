@@ -101,8 +101,7 @@ button { font-family: inherit; }
 .media-speed-badge { font-size: .7rem; border: 1px solid #e8edf3; color: #333 !important; background: rgba(255,255,255,.94) !important; }
 .carousel-arrow { width: 2.5rem; height: 2.5rem; }
 .section { padding-top: 4.3rem; }
-.content-section { scroll-margin-top: 6rem; }
-.section-kicker { display: block; max-width: var(--content-measure); margin: 0 auto .85rem; color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.content-section { display: flow-root; scroll-margin-top: 6rem; }
 .section-title { font-size: clamp(1.9rem, 3.5vw, 2.7rem); letter-spacing: -.04em; margin-top: 0; line-height: 1.14; }
 .body-paragraph, .lead-paragraph { color: var(--muted); font-size: 1.04rem; line-height: 1.8; }
 .body-paragraph strong, .lead-paragraph strong { color: var(--heading); }
@@ -113,7 +112,6 @@ button { font-family: inherit; }
 .coefficient-figure { max-width: 820px; }
 .capability-grid, .method-summary-grid, .highlight-metrics { max-width: var(--content-measure); margin: 2rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .capability-card { position: relative; padding: 1.5rem; background: var(--panel-bg-soft); border: 1px solid var(--panel-border); border-radius: 18px; }
-.capability-number { color: var(--accent); font-size: .8rem; font-weight: 700; }
 .capability-card h3, .method-summary-grid h3, .result-note-grid h3 { color: var(--heading); font-size: 1.1rem; font-weight: 700; line-height: 1.4; margin: .8rem 0 .55rem; letter-spacing: -.025em; }
 .capability-card p, .method-summary-grid p, .result-note-grid p { color: var(--muted); font-size: .9rem; line-height: 1.65; }
 .capability-axis { display: block; margin-top: 1.25rem; color: var(--accent); font-size: .73rem; font-weight: 600; }
@@ -127,10 +125,10 @@ button { font-family: inherit; }
 .query-callout p { margin: .5rem 0 0; color: var(--muted); font-size: .87rem; line-height: 1.6; }
 .query-callout strong { color: var(--heading); font-size: 1rem; font-weight: 600; }
 .method-summary-grid article { padding: 1.3rem 0; border-top: 2px solid var(--panel-border); }
-.method-note { max-width: var(--content-measure); margin: 1rem auto; padding: .95rem 1.2rem; background: var(--accent-soft); color: var(--heading); border-radius: 10px; font-size: .88rem; line-height: 1.6; }
+.method-note { max-width: var(--content-measure); margin: 1rem auto 0; padding-left: 1rem; border-left: 2px solid var(--accent); color: var(--muted); font-size: .9rem; line-height: 1.6; }
 .project-video-card { max-width: var(--content-measure); margin: 2rem auto 0; border: 1px solid var(--panel-border); border-radius: 18px; overflow: hidden; background: var(--panel-bg-soft); }
 .project-video-title { padding: 1.2rem 1.5rem; }
-.project-video-title h3 { color: var(--heading); font-size: 1.2rem; font-weight: 700; margin: .3rem 0 0; }
+.project-video-title h2 { color: var(--heading); font-size: 1.2rem; font-weight: 600; margin: 0; }
 .project-video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0e1116; }
 .project-video-band { padding: 2rem 1rem; scroll-margin-top: 6rem; }
 .project-video-band .project-video-card { margin-top: 0; }
@@ -414,22 +412,13 @@ html[data-theme="dark"] .resource-pending:hover { background: transparent; }
     flex-shrink: 0;
     color: var(--masthead-accent-ink);
   }
-  #project-video .project-video-title h3 {
+  #project-video .project-video-title h2 {
     margin: 0;
     font-family: "Jost", system-ui, sans-serif;
     font-size: 1.04rem;
     font-weight: 500;
     letter-spacing: -.015em;
     color: var(--masthead-ink);
-  }
-  #project-video .project-video-title h3::before {
-    content: "";
-    display: inline-block;
-    width: 1px;
-    height: .85em;
-    margin-right: .85rem;
-    vertical-align: -.1em;
-    background: var(--masthead-rule);
   }
   #project-video .project-video-card video {
     background: var(--masthead-video-bg);
@@ -586,9 +575,7 @@ html[data-theme="dark"] #view-time-explorer { color-scheme: dark; }
     background: var(--soft-line);
   }
 
-  .section-kicker,
   .content-section .eyebrow-label,
-  .capability-number,
   .capability-axis {
     color: var(--accent-ink);
   }
@@ -642,11 +629,6 @@ html[data-theme="dark"] #view-time-explorer { color-scheme: dark; }
     border-top-color: var(--panel-border);
   }
 
-  .method-note {
-    background: var(--accent-soft);
-    color: var(--text);
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 24%, transparent);
-  }
 
   /* Interactive demo outer frame, supplementary links, and demo videos */
   .visualization-card,

@@ -1,35 +1,29 @@
 /* Small project-specific improvements to the Colalab template. */
 (() => {
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const galleryVideos = Array.from(document.querySelectorAll('[data-carousel-slide] video'));
+  const videos = document.querySelectorAll('video[data-autoplay], [data-carousel-slide] video');
+  const visible = new Set();
 
-  function updateMotionPreference() {
-    galleryVideos.forEach(video => {
-      if (motionPreference.matches) video.pause();
-    });
+  function updateVideo(video) {
+    if (visible.has(video) && !document.hidden && !motionPreference.matches) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
   }
-  updateMotionPreference();
-  motionPreference.addEventListener('change', updateMotionPreference);
 
-  // Pause videos outside the viewport and while the page is in the background.
-  const visibility = new Map();
   const observer = new IntersectionObserver(entries => {
-    entries.forEach(({ target, isIntersecting }) => {
-      visibility.set(target, isIntersecting);
-      if (!isIntersecting || document.hidden || motionPreference.matches) {
-        target.pause();
-      } else {
-        target.play().catch(() => {});
-      }
-    });
+    for (const { target, intersectionRatio } of entries) {
+      if (intersectionRatio >= 0.25) visible.add(target);
+      else visible.delete(target);
+      updateVideo(target);
+    }
   }, { threshold: 0.25 });
-  galleryVideos.forEach(video => observer.observe(video));
-  document.addEventListener('visibilitychange', () => {
-    galleryVideos.forEach(video => {
-      if (document.hidden) video.pause();
-      else if (visibility.get(video) && !motionPreference.matches) video.play().catch(() => {});
-    });
-  });
+
+  videos.forEach(video => observer.observe(video));
+  const updatePlayback = () => videos.forEach(updateVideo);
+  document.addEventListener('visibilitychange', updatePlayback);
+  motionPreference.addEventListener('change', updatePlayback);
 
   const explorer = document.getElementById('view-time-explorer');
   let explorerSize;
