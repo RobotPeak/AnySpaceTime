@@ -33,13 +33,34 @@
 }
 .cover-cell::before { top: 3px; }
 .cover-cell::after { bottom: 3px; }
+.cover-frame {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  container-type: size;
+}
+.cover-frame::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100cqw, 100cqh);
+  aspect-ratio: 1;
+  background: url("../images/cover-preview.webp") var(--frame-position) / 400% 300% no-repeat;
+}
 .cover-cell video {
+  position: relative;
+  opacity: 0;
   display: block;
   width: 100%;
   height: 100%;
   border-radius: 2px;
   object-fit: cover;
 }
+
+.cover-cell video.is-playing { opacity: 1; }
 
 .cover-projection::after {
   content: "";

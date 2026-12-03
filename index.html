@@ -14,9 +14,10 @@
   <meta name="twitter:description" content="Feed-Forward Spacetime Novel View Synthesis from Arbitrary Observations">
   <meta name="twitter:image" content="https://robotpeak.github.io/AnySpaceTime/static/images/teaser.webp">
   <title>AnySpaceTime: Feed-Forward Spacetime Novel View Synthesis from Arbitrary Observations</title>
+  <link rel="preload" as="image" href="static/images/cover-preview.webp" fetchpriority="high">
   <link rel="canonical" href="https://robotpeak.github.io/AnySpaceTime/">
   <meta property="og:url" content="https://robotpeak.github.io/AnySpaceTime/">
-  <link rel="icon" type="image/png" href="cologo/cologo.png">
+  <link rel="icon" type="image/webp" href="cologo/cologo.webp">
   <script>
     try {
       const saved = localStorage.getItem('anyspacetime-theme');
@@ -31,8 +32,8 @@
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/template.css">
   <link rel="stylesheet" href="static/css/project.css?v=model-requirements-1">
-  <link rel="stylesheet" href="static/css/cover.css?v=video-wall-5">
-  <script type="module" src="static/js/cover.js?v=video-wall-1"></script>
+  <link rel="stylesheet" href="static/css/cover.css?v=preview-1">
+  <script type="module" src="static/js/cover.js?v=preview-1"></script>
   <script defer src="static/js/template.js"></script>
   <script defer src="static/js/results.js"></script>
   <script defer src="static/js/project.js"></script>
@@ -41,20 +42,20 @@
   <a class="skip-link" href="#intro">Skip to content</a>
   <header class="cover-poster" id="top" aria-label="AnySpaceTime project cover">
     <div class="cover-projection" aria-hidden="true">
-      <div class="cover-cell"><video src="static/videos/cover/face-paint.mp4" poster="static/videos/cover/face-paint.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="cover-cell"><video src="static/videos/cover/guitar.mp4" poster="static/videos/cover/guitar.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="cover-cell"><video src="static/videos/cover/car.mp4" poster="static/videos/cover/car.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="cover-cell"><video src="static/videos/cover/climbing.mp4" poster="static/videos/cover/climbing.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="cover-cell"><video src="static/videos/cover/soccer.mp4" poster="static/videos/cover/soccer.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="cover-cell"><video src="static/videos/cover/flame-steak.mp4" poster="static/videos/cover/flame-steak.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="cover-cell"><video src="static/videos/cover/piano.mp4" poster="static/videos/cover/piano.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="cover-cell"><video src="static/videos/cover/cooking.mp4" poster="static/videos/cover/cooking.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="cover-cell"><video src="static/videos/cover/horse.mp4" poster="static/videos/cover/horse.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="cover-cell"><video src="static/videos/cover/dance.mp4" poster="static/videos/cover/dance.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="cover-cell"><video src="static/videos/cover/tabletop.mp4" poster="static/videos/cover/tabletop.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="cover-cell"><video src="static/videos/cover/flames.mp4" poster="static/videos/cover/flames.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="cover-cell"><div class="cover-frame" style="--frame-position: 0.00000% 0%"><video data-src="static/videos/cover/face-paint.mp4" muted loop playsinline preload="none"></video></div></div>
+      <div class="cover-cell"><div class="cover-frame" style="--frame-position: 33.33333% 0%"><video data-src="static/videos/cover/guitar.mp4" muted loop playsinline preload="none"></video></div></div>
+      <div class="cover-cell"><div class="cover-frame" style="--frame-position: 66.66667% 0%"><video data-src="static/videos/cover/car.mp4" muted loop playsinline preload="none"></video></div></div>
+      <div class="cover-cell"><div class="cover-frame" style="--frame-position: 100.00000% 0%"><video data-src="static/videos/cover/climbing.mp4" muted loop playsinline preload="none"></video></div></div>
+      <div class="cover-cell"><div class="cover-frame" style="--frame-position: 0.00000% 50%"><video data-src="static/videos/cover/soccer.mp4" muted loop playsinline preload="none"></video></div></div>
+      <div class="cover-cell"><div class="cover-frame" style="--frame-position: 33.33333% 50%"><video data-src="static/videos/cover/flame-steak.mp4" muted loop playsinline preload="none"></video></div></div>
+      <div class="cover-cell"><div class="cover-frame" style="--frame-position: 66.66667% 50%"><video data-src="static/videos/cover/piano.mp4" muted loop playsinline preload="none"></video></div></div>
+      <div class="cover-cell"><div class="cover-frame" style="--frame-position: 100.00000% 50%"><video data-src="static/videos/cover/cooking.mp4" muted loop playsinline preload="none"></video></div></div>
+      <div class="cover-cell"><div class="cover-frame" style="--frame-position: 0.00000% 100%"><video data-src="static/videos/cover/horse.mp4" muted loop playsinline preload="none"></video></div></div>
+      <div class="cover-cell"><div class="cover-frame" style="--frame-position: 33.33333% 100%"><video data-src="static/videos/cover/dance.mp4" muted loop playsinline preload="none"></video></div></div>
+      <div class="cover-cell"><div class="cover-frame" style="--frame-position: 66.66667% 100%"><video data-src="static/videos/cover/tabletop.mp4" muted loop playsinline preload="none"></video></div></div>
+      <div class="cover-cell"><div class="cover-frame" style="--frame-position: 100.00000% 100%"><video data-src="static/videos/cover/flames.mp4" muted loop playsinline preload="none"></video></div></div>
     </div>
-    <img class="cover-hero-logo" src="cologo/cologo.png" alt="Colalab">
+    <img class="cover-hero-logo" src="cologo/cologo.webp" alt="Colalab">
     <div class="cover-cola-surface" aria-hidden="true"></div>
     <div class="cover-heading">
       <p class="cover-name">AnySpaceTime</p>
@@ -66,7 +67,7 @@
   <nav class="page-nav" aria-label="Page sections">
     <div class="page-nav-inner">
       <a href="#top" class="page-nav-brand">
-        <img src="cologo/cologo.png" alt="Colalab logo">
+        <img src="cologo/cologo.webp" alt="Colalab logo">
         <span>AnySpaceTime</span>
       </a>
       <div class="page-nav-links">
