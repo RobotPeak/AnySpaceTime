@@ -4,7 +4,7 @@
 
 <p>
   <a href="https://robotpeak.github.io/AnySpaceTime/"><img src="https://img.shields.io/badge/Project-Page-green" alt="Project Page"></a>
-  <img src="https://img.shields.io/badge/arXiv-Coming%20Soon-lightgrey" alt="arXiv — Coming Soon">
+  <a href="https://arxiv.org/abs/2612.04781"><img src="https://img.shields.io/badge/arXiv-2612.04781-b31b1b" alt="arXiv:2612.04781"></a>
 </p>
 
 <p>
@@ -60,7 +60,7 @@ The LPIPS training loss may download pretrained VGG weights on first use. Set `T
 
 Download the [LagerNVS base weights](https://huggingface.co/facebook/lagernvs_general_512) and place the model file at `checkpoints/lagernvs.pt`, or set `LAGERNVS_BASE` to its path. Dynamic weights contain the motion branch and adapters and require these base weights as well.
 
-**Dynamic pretrained weights are not currently provided for download.** Train with a reference configuration below, or supply compatible Motion Basis weights. Only load trusted checkpoints and selection files.
+Download the [AnySpaceTime dynamic weights](https://huggingface.co/CastlePeak/AnySpaceTime/tree/main) and save the file as `checkpoints/dynamic.pt` for the inference example below. Only load trusted checkpoints and selection files.
 
 <a id="datasets"></a>
 ## 📁 Dataset Preparation
@@ -170,6 +170,22 @@ Use a common frame-index unit, not raw seconds or independently normalized clips
 
 
 </details>
+
+## Citation
+
+If you use AnySpaceTime, please cite [the paper](https://arxiv.org/abs/2612.04781).
+
+```bibtex
+@misc{li2026anyspacetimefeedforwardspacetimenovel,
+  title={AnySpaceTime: Feed-Forward Spacetime Novel View Synthesis from Arbitrary Observations},
+  author={Qingshan Li and Wenbo Li and King Man Tam and Bohao Zhang and Mingde Yao and Wenge Rong and Si Liu and Linjiang Huang},
+  year={2026},
+  eprint={2612.04781},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.04781},
+}
+```
 
 ## 📄 License
 
